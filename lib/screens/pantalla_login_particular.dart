@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../main.dart';
+import 'pantalla_tus_centros.dart';
 
 /// Pantalla 2: "Acceso · Iniciar sesión particular".
 /// StatefulWidget: el selector de perfil, la visibilidad de la contraseña y
@@ -29,16 +30,27 @@ class _PantallaLoginParticularState extends State<PantallaLoginParticular> {
     super.dispose();
   }
 
-  /// Valida los campos y muestra un SnackBar con el resultado (widget de salida).
+  /// Valida los campos y, si son correctos, entra en la zona de particular.
+  /// Si falta algo, avisa con un SnackBar (widget de salida).
   void _iniciarSesion() {
     final vacios = _usuarioCtrl.text.trim().isEmpty || _passCtrl.text.isEmpty;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(vacios
-            ? 'Rellena usuario y contraseña'
-            : '¡Hola, ${_usuarioCtrl.text.trim()}! (demo)'),
-      ));
+    if (vacios) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Rellena usuario y contraseña')));
+      return;
+    }
+    if (_perfil == 'particular') {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const PantallaTusCentros()),
+      );
+    } else {
+      // TODO: conectar aquí la pantalla de inicio de empresa (la desarrolla tu compañera).
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Acceso de empresa: próximamente')));
+    }
   }
 
   @override
