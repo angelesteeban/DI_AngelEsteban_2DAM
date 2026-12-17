@@ -46,7 +46,7 @@ class _PantallaLoginParticularState extends State<PantallaLoginParticular> {
         MaterialPageRoute(builder: (_) => const PantallaTusCentros()),
       );
     } else {
-      // TODO: conectar aquí la pantalla de inicio de empresa (la desarrolla tu compañera).
+      // TODO: conectar aquí la pantalla de inicio de empresa.
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(const SnackBar(content: Text('Acceso de empresa: próximamente')));
